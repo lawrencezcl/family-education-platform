@@ -1,0 +1,56 @@
+/* pages/login/login.wxss */
+.container {
+  padding: 64rpx 32rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64rpx;
+}
+
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.form {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 48rpx 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.password-input {
+  position: relative;
+  margin-bottom: 32rpx;
+}
+
+.password-field {
+  padding-right: 100rpx;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6200ee;
+  font-size: 28rpx;
+}
+
+.login-btn {
+  margin-bottom: 32rpx;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 28rpx;
+}
+
+.link {
+  color: #6200ee;
+}

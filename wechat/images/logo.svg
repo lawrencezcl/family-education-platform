@@ -1,0 +1,5 @@
+<!-- 简单的 SVG 图标占位符 -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="24" height="24" fill="#6200ee" rx="4"/>
+  <path d="M12 6L18 12L12 18L6 12L12 6Z" fill="white"/>
+</svg>

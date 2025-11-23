@@ -1,0 +1,49 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="title">家庭共育合伙人</text>
+    <text class="subtitle">登录您的账户</text>
+  </view>
+
+  <view class="form">
+    <input 
+      class="input" 
+      placeholder="请输入邮箱" 
+      type="email" 
+      value="{{email}}"
+      bindinput="onEmailInput"
+      auto-focus
+    />
+    
+    <view class="password-input">
+      <input 
+        class="input password-field" 
+        placeholder="请输入密码" 
+        type="{{showPassword ? 'text' : 'password'}}"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+      <text 
+        class="password-toggle" 
+        bindtap="togglePassword"
+      >
+        {{showPassword ? '隐藏' : '显示'}}
+      </text>
+    </view>
+
+    <button 
+      class="btn btn-primary login-btn" 
+      bindtap="onLogin"
+      disabled="{{isLoading}}"
+      loading="{{isLoading}}"
+    >
+      登录
+    </button>
+
+    <view class="links">
+      <text class="link" bindtap="goToRegister">注册新账户</text>
+      <text class="link" bindtap="goToForgotPassword">忘记密码？</text>
+    </view>
+  </view>
+</view>

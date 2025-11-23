@@ -1,0 +1,52 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <image 
+        class="avatar" 
+        src="{{userInfo?.profile?.avatar || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      ></image>
+      <view class="user-details">
+        <text class="username">{{userInfo?.username || '用户'}}</text>
+        <text class="role">{{roleText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="section">
+      <text class="section-title">最新教育内容</text>
+      
+      <block wx:if="{{isLoading}}">
+        <view class="loading">
+          <text>加载中...</text>
+        </view>
+      </block>
+      
+      <block wx:elif="{{contents.length === 0}}">
+        <view class="empty">
+          <text>暂无内容</text>
+        </view>
+      </block>
+      
+      <block wx:else>
+        <view class="content-list">
+          <block wx:for="{{contents}}" wx:key="_id">
+            <view class="content-card" bindtap="onContentTap" data-id="{{item._id}}">
+              <view class="content-header">
+                <text class="content-title">{{item.title}}</text>
+                <text class="content-category">{{item.category}}</text>
+              </view>
+              <text class="content-description">{{item.description}}</text>
+              <view class="content-meta">
+                <text class="content-date">{{formatDate(item.createdAt)}}</text>
+                <text class="content-likes">👍 {{item.likes}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

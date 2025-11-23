@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="header">
+    <text class="title">内容库</text>
+    <text class="subtitle">内容管理功能开发中...</text>
+  </view>
+  
+  <button class="demo-btn" bindtap="onContentTap">
+    查看内容详情
+  </button>
+</view>

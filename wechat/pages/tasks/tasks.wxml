@@ -1,0 +1,51 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+  
+  <view wx:else>
+    <scroll-view 
+      scroll-y 
+      class="task-list"
+      refresher-enabled="{{true}}"
+      refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="onPullDownRefresh"
+    >
+      <view wx:if="{{tasks.length === 0}}" class="empty">
+        <text>暂无任务</text>
+      </view>
+      
+      <view wx:else>
+        <view 
+          class="task-card" 
+          wx:for="{{tasks}}" 
+          wx:key="_id"
+          data-id="{{item._id}}"
+          bindtap="onTaskTap"
+        >
+          <view class="task-header">
+            <text class="task-title">{{item.title}}</text>
+            <text 
+              class="task-status" 
+              style="color: {{getStatusColor(item.status)}}"
+            >
+              {{getStatusText(item.status)}}
+            </text>
+          </view>
+          
+          <text class="task-description">{{item.description}}</text>
+          
+          <view class="task-meta">
+            <text class="task-type">{{getTypeText(item.type)}}</text>
+            <text class="task-points">+{{item.points}} 积分</text>
+          </view>
+          
+          <view class="task-footer">
+            <text class="task-date">截止: {{formatDate(item.deadline)}}</text>
+            <text wx:if="{{item.assignee}}" class="task-assignee">分配: {{item.assignee}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
